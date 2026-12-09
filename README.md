@@ -5,6 +5,7 @@
 **Site oficial: https://stayalivez-oficial.github.io/StayAliveZ/**
 
 Jogo de sobrevivência pós-apocalíptica em 3D no estilo PS1/PS2
+
 **Sem regras. Sem piedade. Apenas um objetivo: continuar vivo.**
 
 ## Como baixar e instalar (Windows 10/11, 64 bits)
