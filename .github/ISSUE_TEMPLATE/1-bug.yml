@@ -1,0 +1,39 @@
+name: 🐞 Achei um bug
+description: Algo deu errado no jogo (travou, fechou, ficou estranho, não funcionou).
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do jogo
+      description: Aparece no canto de baixo do menu (ex.: V.0.35.1).
+      placeholder: V.0.35.1
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      placeholder: Ex.: fui vasculhar um carro agachado e o personagem atravessou a porta.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que você estava fazendo antes?
+      description: Se souber repetir o problema, conte o passo a passo.
+      placeholder: |
+        1. Entrei na cidade de noite
+        2. Abri o inventário
+        3. ...
+  - type: textarea
+    id: print
+    attributes:
+      label: Print ou vídeo (opcional)
+      description: Arraste a imagem para cá. Tecla Print Screen tira um print da tela.
+  - type: input
+    id: pc
+    attributes:
+      label: Seu PC (opcional)
+      placeholder: Ex.: Windows 11, i5, 8 GB, placa integrada

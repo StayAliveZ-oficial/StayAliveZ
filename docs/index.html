@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay AliveZ</title>
+  <meta name="description" content="Sem regras. Sem piedade. Apenas um objetivo: Continuar vivo! Jogo indie de sobrevivência 3D inspirado em Mini DayZ e nos clássicos survival horror." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <meta name="theme-color" content="#050505" />
+  <!-- prévia do link no WhatsApp, Discord, etc. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stay AliveZ" />
+  <meta property="og:title" content="Stay AliveZ — Sem regras. Sem piedade. Continue vivo!" />
+  <meta property="og:description" content="Jogo indie de sobrevivência 3D para PC. Baixe a versão de testes grátis." />
+  <meta property="og:url" content="https://stayalivez-oficial.github.io/StayAliveZ/" />
+  <meta property="og:image" content="https://stayalivez-oficial.github.io/StayAliveZ/assets/img/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Efeito sutil de atmosfera retrô -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGAÇÃO (Inspirada no layout oficial Mini DAYZ) -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand-lockup" aria-label="Stay AliveZ Início">
+        <img src="assets/img/logo-fogueira.png" alt="Emblema oficial Stay AliveZ" class="brand-icon" />
+        <div class="brand-text-group">
+          <span class="brand-title">STAY ALIVE<span class="accent-z">Z</span></span>
+          <span class="brand-sub">SURVIVAL GAME</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#sobre" class="nav-link">O JOGO</a>
+        <a href="#recursos" class="nav-link">RECURSOS</a>
+        <a href="#capturas" class="nav-link">CAPTURAS</a>
+        <a href="#devlog" class="nav-link">DEVLOG</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#download" class="btn btn-nav">BAIXAR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <canvas id="emberCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-emblem-wrap">
+          <div class="ember-aura" aria-hidden="true"></div>
+          <img src="assets/img/logo-fogueira.png" alt="Fogueira Oficial Stay AliveZ" class="hero-emblem" />
+        </div>
+
+        <div class="hero-badge">DESENVOLVIMENTO INDEPENDENTE • BUILD <span class="js-version">v0.35.1</span></div>
+
+        <h1 class="hero-title">STAY ALIVE<span class="accent-z">Z</span></h1>
+
+        <p class="hero-slogan">
+          SEM REGRAS. SEM PIEDADE. APENAS UM OBJETIVO:
+          <span>CONTINUAR VIVO!</span>
+        </p>
+
+        <p class="hero-lead">
+          Um jogo de sobrevivência implacável que combina a tensão tática de <em>Mini DayZ</em>
+          com a atmosfera dos clássicos survival de PS1 e PS2.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" class="btn-icon" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            BAIXAR PARA PC (WINDOWS)
+          </a>
+          <a href="#capturas" class="btn btn-secondary">
+            VER CAPTURAS
+          </a>
+        </div>
+      </div>
+
+      <!-- FAIXA DE METADADOS (Estilo barra inferior Hero do Mini DAYZ) -->
+      <div class="hero-meta-strip">
+        <div class="container meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">PLATAFORMA</span>
+            <span class="meta-value">PC (WINDOWS x64-BIT)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">GÊNERO</span>
+            <span class="meta-value">SOBREVIVÊNCIA</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">VERSÃO ATUAL</span>
+            <span class="meta-value"><span class="js-version">v0.35.1</span> ALPHA</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">MODO DE JOGO</span>
+            <span class="meta-value">SINGLEPLAYER</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: VOCÊ CONTRA O MUNDO (Inspirada na seção principal de apresentação do Mini DAYZ) -->
+    <section class="section intro-section" id="sobre">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <span class="section-kicker">SOBREVIVÊNCIA PURA</span>
+          <h2 class="section-title">VOCÊ CONTRA O MUNDO EM STAY ALIVE<span class="accent-z">Z</span>.</h2>
+          <p>
+            Explore um território devastado em busca de comida, munição, medicamentos e suprimentos
+            essenciais. Use qualquer recurso que encontrar para improvisar equipamentos e manter-se
+            VIVO antes que o pior aconteça.
+          </p>
+          <p>
+            Proteja-se contra infectados agressivos, animais famintos e sobreviventes hostis. Mas acima
+            de tudo: <strong>mantenha-se seco, aquecido e alimentado o tempo todo</strong>. O frio e a
+            exaustão cobram seu preço rápido, e ferimentos não cicatrizam sem tratamento adequado.
+          </p>
+
+          <ul class="intro-checklist">
+            <li>
+              <span class="check-mark"></span>
+              Ciclo dinâmico de dia e noite com clima hostil e neblina densa
+            </li>
+            <li>
+              <span class="check-mark"></span>
+              Gerenciamento realista de recursos e fome, sede, sangramento e temperatura
+            </li>
+            <li>
+              <span class="check-mark"></span>
+              Estética 3D retrô inspirada nos clássicos de PS1/PS2
+            </li>
+          </ul>
+        </div>
+
+        <!-- ESPAÇO PARA IMAGEM PRINCIPAL / GAMEPLAY EM DESTAQUE -->
+        <div class="intro-media">
+          <div class="screenshot-frame frame-featured" data-slot-label="CAPTURA PRINCIPAL" data-slot-file="assets/screenshots/destaque.jpg">
+            <img
+              src="assets/screenshots/destaque.jpg"
+              alt="Captura principal de gameplay de Stay AliveZ"
+              class="shot-img"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty')"
+            />
+            <div class="slot-placeholder">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <img src="assets/img/logo-fogueira.png" alt="" class="placeholder-emblem" />
+              <span class="placeholder-tag">ESPAÇO RESERVADO • IMAGEM EM DESTAQUE</span>
+              <strong class="placeholder-file">assets/screenshots/destaque.jpg</strong>
+              <span class="placeholder-spec">Proporção recomendada: 16:9 (1920 × 1080 px)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: RECURSOS DO JOGO (Grade de 2 colunas no estilo Game Features do Mini DAYZ) -->
+    <section class="section features-section" id="recursos">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-kicker">MECÂNICAS CENTRAIS</span>
+          <h2 class="section-title">RECURSOS DO JOGO</h2>
+          <p class="section-subtitle">
+            Cada decisão determina quanto tempo você sobrevive no mapa.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/>
+                <line x1="9" y1="3" x2="9" y2="18"/>
+                <line x1="15" y1="6" x2="15" y2="21"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h3>Mundo Aberto &amp; Exploração 3D</h3>
+              <p>
+                Percorra vilarejos abandonados, florestas fechadas, delegacias, hospitais e bases
+                militares construídos em um estilo 3D com identidade retrô.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 7h12l1 13H5L6 7z"/>
+                <path d="M9 7V5a3 3 0 016 0v2"/>
+                <line x1="9" y1="12" x2="15" y2="12"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h3>Saque &amp; Inventário Tático</h3>
+              <p>
+                Equipe seu personagem e sobreviva o máximo possível vasculhando construções atrás de
+                armas, munições, roupas térmicas, ferramentas e suprimentos.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2v12"/>
+                <path d="M12 14a4 4 0 100 8 4 4 0 000-8z"/>
+                <path d="M16 6h3M16 10h2"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h3>Fome, Sede &amp; Temperatura</h3>
+              <p>
+                Monitore seus níveis de saúde, fome, sede e perda de sangue. Proteja-se da chuva e do
+                frio noturno para evitar hipotermia e doenças.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3c2.5 3 4 5.5 4 8a4 4 0 11-8 0c0-1.6.7-3.2 2-4.8.2 1.3 1 2.1 2 2.3-.4-1.8 0-3.7 0-5.5z"/>
+                <path d="M5 20l14-3M5 17l14 3"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h3>Fogueira, Crafting &amp; Acampamento</h3>
+              <p>
+                Monte fogueiras para cozinhar alimentos e recuperar calor corporal, combine materiais
+                para criar novos itens e fortifique seu refúgio improvisado.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="12" y1="3" x2="12" y2="7"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+                <line x1="3" y1="12" x2="7" y2="12"/>
+                <line x1="17" y1="12" x2="21" y2="12"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h3>Infectados &amp; Sobreviventes Hostis</h3>
+              <p>
+                Encare vários tipos de infectados (inclusive o Boomer, que explode), lobos e bandidos
+                armados em grupo. Escolha entre armas brancas, armas de fogo ou furtividade total.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h3>Pontos de Sobrevivência &amp; Habilidades</h3>
+              <p>
+                Ganhe Pontos de Sobrevivência abatendo inimigos, caçando e vasculhando, e evolua 7
+                habilidades do seu sobrevivente: saúde, estamina, velocidade, dano, crítico, fome e sorte.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: CAPTURAS DE TELA (6 ESPAÇOS PRONTOS PARA VOCÊ COLOCAR SUAS IMAGENS) -->
+    <section class="section gallery-section" id="capturas">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">GALERIA DO JOGO</span>
+            <h2 class="section-title">CAPTURAS DE TELA</h2>
+            <p class="section-subtitle">
+              Imagens reais do jogo, capturadas na versão atual. Clique em qualquer uma para ampliar.
+            </p>
+          </div>
+          <div class="gallery-hint-badge">
+            CAPTURAS REAIS • 1920 × 1080
+          </div>
+        </div>
+
+        <div class="screenshots-grid" id="screenshotsGrid">
+          <!-- Slot 01 -->
+          <div class="screenshot-frame" data-index="0" data-caption="Captura 01 — Menu Principal & Acampamento">
+            <img
+              src="assets/screenshots/captura-01.jpg"
+              alt="Captura de tela 01 de Stay AliveZ"
+              class="shot-img"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty')"
+            />
+            <div class="slot-placeholder">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <span class="slot-number">CAPTURA 01 / 06</span>
+              <strong class="placeholder-file">assets/screenshots/captura-01.jpg</strong>
+              <span class="placeholder-spec">1920 × 1080 • Clique após adicionar para ampliar</span>
+            </div>
+          </div>
+
+          <!-- Slot 02 -->
+          <div class="screenshot-frame" data-index="1" data-caption="Captura 02 — Explorando os arredores de uma vila">
+            <img
+              src="assets/screenshots/captura-02.jpg"
+              alt="Captura de tela 02 de Stay AliveZ"
+              class="shot-img"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty')"
+            />
+            <div class="slot-placeholder">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <span class="slot-number">CAPTURA 02 / 06</span>
+              <strong class="placeholder-file">assets/screenshots/captura-02.jpg</strong>
+              <span class="placeholder-spec">1920 × 1080 • Clique após adicionar para ampliar</span>
+            </div>
+          </div>
+
+          <!-- Slot 03 -->
+          <div class="screenshot-frame" data-index="2" data-caption="Captura 03 — Inventário: roupas com bolsos, mochila e armas">
+            <img
+              src="assets/screenshots/captura-03.jpg"
+              alt="Captura de tela 03 de Stay AliveZ"
+              class="shot-img"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty')"
+            />
+            <div class="slot-placeholder">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <span class="slot-number">CAPTURA 03 / 06</span>
+              <strong class="placeholder-file">assets/screenshots/captura-03.jpg</strong>
+              <span class="placeholder-spec">1920 × 1080 • Clique após adicionar para ampliar</span>
+            </div>
+          </div>
+
+          <!-- Slot 04 -->
+          <div class="screenshot-frame" data-index="3" data-caption="Captura 04 — Combate contra infectados">
+            <img
+              src="assets/screenshots/captura-04.jpg"
+              alt="Captura de tela 04 de Stay AliveZ"
+              class="shot-img"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty')"
+            />
+            <div class="slot-placeholder">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <span class="slot-number">CAPTURA 04 / 06</span>
+              <strong class="placeholder-file">assets/screenshots/captura-04.jpg</strong>
+              <span class="placeholder-spec">1920 × 1080 • Clique após adicionar para ampliar</span>
+            </div>
+          </div>
+
+          <!-- Slot 05 -->
+          <div class="screenshot-frame" data-index="4" data-caption="Captura 05 — Noite na fogueira">
+            <img
+              src="assets/screenshots/captura-05.jpg"
+              alt="Captura de tela 05 de Stay AliveZ"
+              class="shot-img"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty')"
+            />
+            <div class="slot-placeholder">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <span class="slot-number">CAPTURA 05 / 06</span>
+              <strong class="placeholder-file">assets/screenshots/captura-05.jpg</strong>
+              <span class="placeholder-spec">1920 × 1080 • Clique após adicionar para ampliar</span>
+            </div>
+          </div>
+
+          <!-- Slot 06 -->
+          <div class="screenshot-frame" data-index="5" data-caption="Captura 06 — Chuva, vento e neblina">
+            <img
+              src="assets/screenshots/captura-06.jpg"
+              alt="Captura de tela 06 de Stay AliveZ"
+              class="shot-img"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty')"
+            />
+            <div class="slot-placeholder">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <span class="slot-number">CAPTURA 06 / 06</span>
+              <strong class="placeholder-file">assets/screenshots/captura-06.jpg</strong>
+              <span class="placeholder-spec">1920 × 1080 • Clique após adicionar para ampliar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: ATUALIZAÇÕES DE DESENVOLVIMENTO (Inspirada no Developers Updates do Mini DAYZ) -->
+    <section class="section devlog-section" id="devlog">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-kicker">DIÁRIO DE PRODUÇÃO</span>
+          <h2 class="section-title">ATUALIZAÇÕES DE DESENVOLVIMENTO</h2>
+          <p class="section-subtitle">
+            Acompanhe a evolução técnica e os marcos recentes de Stay AliveZ.
+          </p>
+        </div>
+
+        <div class="devlog-grid">
+          <article class="devlog-card">
+            <div class="devlog-meta">
+              <span class="devlog-tag">VERSÃO v0.35.1</span>
+              <span class="devlog-date">DEZ 2026</span>
+            </div>
+            <h3>Instalador &amp; Atualização Automática</h3>
+            <p>
+              Instalador de verdade para Windows e o jogo agora se atualiza sozinho: quando sai versão
+              nova, o menu avisa e um clique baixa, instala e abre o jogo de novo.
+            </p>
+            <button
+              class="devlog-link"
+              data-modal-title="Versão v0.35.1 — Instalador &amp; Atualização Automática"
+              data-modal-date="Dezembro de 2026"
+              data-modal-body="Quando sai uma versão nova, aparece &quot;Nova versão&quot; no canto do menu do jogo. Um clique mostra o que mudou e &quot;Atualizar agora&quot; baixa a versão nova, confere se o arquivo chegou inteiro, instala por cima e abre o jogo de novo — os jogos salvos continuam. O instalador tem assistente em português, escolha da pasta, atalhos na Área de Trabalho e no Menu Iniciar e desinstalador que pergunta se você quer apagar também os jogos salvos. O jogo ganhou ícone próprio."
+            >
+              LER NOTAS →
+            </button>
+          </article>
+
+          <article class="devlog-card">
+            <div class="devlog-meta">
+              <span class="devlog-tag">VERSÃO v0.35</span>
+              <span class="devlog-date">DEZ 2026</span>
+            </div>
+            <h3>Bandidos, Boomer, Ragdoll &amp; Desmembramento</h3>
+            <p>
+              Bandidos de balaclava e encapuzados em grupos de 3 com armas militares e molotov, o
+              Boomer que explode, corpos com ragdoll e desmembramento no golpe final.
+            </p>
+            <button
+              class="devlog-link"
+              data-modal-title="Versão v0.35 — Bandidos, Boomer, Ragdoll &amp; Desmembramento"
+              data-modal-date="Dezembro de 2026"
+              data-modal-body="Bandidos de balaclava (arma branca, Glock ou Remington; golpes que fazem sangrar) e encapuzados em grupos de 3 com Mosin, SKS, AK74, M4, AKM e outras — perseguem até perder você de vista e jogam coquetel molotov pela porta se você se esconder numa casa. O Boomer, coberto de bolhas de lava, corre e explode. Corpos caem com ragdoll e o golpe final pode arrancar cabeça, braços e pernas. Metade das construções tem infectados lá dentro, as folhas das árvores balançam com o vento e espingarda e Magnum ganharam estrondo de verdade."
+            >
+              LER NOTAS →
+            </button>
+          </article>
+
+          <article class="devlog-card">
+            <div class="devlog-meta">
+              <span class="devlog-tag">VERSÃO v0.34</span>
+              <span class="devlog-date">DEZ 2026</span>
+            </div>
+            <h3>Chuva Realista, Poças &amp; Sons Gravados</h3>
+            <p>
+              Chuva com vento e respingos, poças que refletem o mundo, capim seco dourado, mais muros e
+              cercas, e sons gravados de verdade para tiros, passos, comida e animais.
+            </p>
+            <button
+              class="devlog-link"
+              data-modal-title="Versões v0.33 e v0.34 — Chuva, Poças &amp; Sons Gravados"
+              data-modal-date="Dezembro de 2026"
+              data-modal-body="Chuva com milhares de gotas finas inclinadas pelo vento, garoa no começo e no fim, respingos no chão e anéis nas poças. As poças refletem casas, árvores, o céu e o próprio personagem. Capim seco dourado em todo o campo, placas legíveis e muito mais muros e cercas. Todos os sons principais viraram gravações reais: passos por tipo de chão, tiros com eco no campo, recargas, vozes dos infectados, lobos, veados, pássaros de dia, grilos à noite, vento, chuva e fogueira."
+            >
+              LER NOTAS →
+            </button>
+          </article>
+        </div>
+        <p class="devlog-more"><a href="https://github.com/StayAliveZ-oficial/StayAliveZ/releases" target="_blank" rel="noopener">VER TODAS AS VERSÕES →</a></p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: DOWNLOAD / BUILD PC -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="download-box">
+          <div class="download-info">
+            <span class="section-kicker">ACESSO AO JOGO</span>
+            <h2 class="section-title">PRONTO PARA ENTRAR NA ZONA?</h2>
+            <p>
+              Baixe a versão de testes para PC (Windows), instale e jogue. É grátis. As próximas versões
+              de <strong>Stay AliveZ</strong> chegam sozinhas pelo próprio jogo.
+            </p>
+            <div class="specs-row">
+              <span><strong>OS:</strong> Windows 10 / 11 (64-bit)</span>
+              <span><strong>ESPAÇO:</strong> 400 MB</span>
+              <span><strong>CPU:</strong> Intel Core i5 / Ryzen 5</span>
+              <span><strong>RAM:</strong> 8 GB</span>
+              <span><strong>GPU:</strong> Gráficos Integrados DX11+ ou Dedicada</span>
+            </div>
+          </div>
+
+          <div class="download-cta-col">
+            <!-- o main.js troca este link pelo instalador da última versão publicada -->
+            <a href="https://github.com/StayAliveZ-oficial/StayAliveZ/releases/latest" class="btn btn-primary btn-large" id="downloadBtn" rel="noopener">
+              <svg viewBox="0 0 24 24" class="btn-icon" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+              </svg>
+              BAIXAR STAY ALIVEZ (PC)
+            </a>
+            <span class="download-note">Build <span class="js-version">v0.35.1</span> Alpha • Instalador para Windows<span class="js-size"></span></span>
+            <span class="download-note download-help">
+              Se o Windows mostrar <strong>"O Windows protegeu o computador"</strong>, clique em
+              <strong>Mais informações → Executar assim mesmo</strong>. O aviso aparece porque o jogo ainda não tem assinatura digital paga.
+            </span>
+            <span class="download-note">O jogo avisa no menu quando sai versão nova e se atualiza com um clique. <a href="https://github.com/StayAliveZ-oficial/StayAliveZ/releases" target="_blank" rel="noopener">Todas as versões</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6: FAQ (Inspirado no FAQ do Mini DAYZ) -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header center">
+          <span class="section-kicker">DÚVIDAS FREQUENTES</span>
+          <h2 class="section-title">PERGUNTAS FREQUENTES</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>O que é Stay AliveZ?</summary>
+            <p>
+              Stay AliveZ é um jogo independente de sobrevivência em 3D para PC inspirado nas
+              mecânicas clássicas de Mini DayZ e na estética atmosférica dos jogos de sobrevivência 
+              pós-apocalíptica da era PS1 e PS2.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Em quais plataformas o jogo estará disponível?</summary>
+            <p>
+              O foco principal do desenvolvimento atual é PC (Windows 64-bit), otimizado para rodar
+              com fluidez tanto em notebooks quanto em desktops gamers.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>O jogo possui suporte para controle (gamepad)?</summary>
+            <p>
+              Sim. Além do suporte completo a teclado e mouse, o mapeamento para controles padrão
+              XInput/USB faz parte da estrutura de jogabilidade do projeto.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como posso acompanhar novas versões e enviar feedback?</summary>
+            <p>
+              Novas versões chegam sozinhas: o jogo avisa no menu e se atualiza com um clique. Para
+              mandar bugs, ideias e opiniões, use os botões de <a href="#feedback">feedback</a> no fim da
+              página — pelo GitHub ou por e-mail. Conte o que estava fazendo e, se puder, mande um print.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>O Windows mostrou "O Windows protegeu o computador". É seguro?</summary>
+            <p>
+              Sim. O aviso aparece com todo programa novo que ainda não tem assinatura digital paga, como
+              é comum em jogos independentes em teste. Clique em <strong>Mais informações → Executar assim
+              mesmo</strong>. O instalador vem direto da página oficial do jogo no GitHub.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Vou perder meu progresso ao atualizar?</summary>
+            <p>
+              Não. Os jogos salvos ficam guardados separados do jogo e continuam depois de cada
+              atualização, e até se você desinstalar e instalar de novo.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>O jogo terá multiplayer online?</summary>
+            <p>
+              O jogo contará com o modo multiplayer em atualizações futuras,
+              mas por agora o foco é polir o singleplayer.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NEWSLETTER & FOOTER (Inspirado diretamente no rodapé oficial Mini DAYZ) -->
+  <footer class="site-footer">
+    <div class="newsletter-bar" id="feedback">
+      <div class="container newsletter-inner">
+        <div class="newsletter-copy">
+          <h3>ACHOU UM BUG OU TEM UMA IDEIA?</h3>
+          <p>Seu feedback decide o que vem na próxima versão. Conte o que estava fazendo, o que aconteceu e, se puder, mande um print (tecla Print Screen). A versão aparece no canto do menu do jogo.</p>
+        </div>
+        <div class="feedback-actions">
+          <a class="btn btn-primary" id="feedbackGithub" href="https://github.com/StayAliveZ-oficial/StayAliveZ/issues/new/choose" target="_blank" rel="noopener">REPORTAR NO GITHUB</a>
+          <a class="btn btn-secondary" id="feedbackEmail" href="#" hidden>ENVIAR POR E-MAIL</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div class="footer-brand">
+        <img src="assets/img/logo-fogueira.png" alt="Stay AliveZ" class="footer-logo" />
+        <div>
+          <strong>STAY ALIVE<span class="accent-z">Z</span></strong>
+          <span>SEM REGRAS. SEM PIEDADE. APENAS UM OBJETIVO: CONTINUAR VIVO!</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#download">Baixar</a>
+        <a href="#sobre">O Jogo</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#devlog">Devlog</a>
+        <a href="#faq">FAQ</a>
+        <a href="#feedback">Feedback</a>
+        <a href="https://github.com/StayAliveZ-oficial/StayAliveZ" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="footer-copy">
+        © 2026 Stay AliveZ. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE NOTAS DO DEVLOG -->
+  <div class="modal-backdrop" id="devlogModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Fechar janela">×</button>
+      <span class="devlog-tag" id="modalDate">DEZ 2026</span>
+      <h3 id="modalTitle">Título do Devlog</h3>
+      <p id="modalBody">Conteúdo detalhado.</p>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX PARA CAPTURAS DE TELA REAIS -->
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar visualização">×</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Anterior">‹</button>
+    <div class="lightbox-stage">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Próxima">›</button>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

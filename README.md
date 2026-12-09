@@ -2,6 +2,8 @@
 
 # Stay AliveZ
 
+**Site oficial: https://stayalivez-oficial.github.io/StayAliveZ/**
+
 Jogo de sobrevivência pós-apocalíptica em pixel art 3D: naufrágio, ilhas, errantes, bandidos, fome, frio e chuva.
 **Sem regras. Sem piedade. Apenas um objetivo: continuar vivo.**
 
@@ -16,9 +18,9 @@ Jogo de sobrevivência pós-apocalíptica em pixel art 3D: naufrágio, ilhas, er
 Você não precisa baixar de novo: quando sair versão nova, aparece **Nova versão** no canto do menu do jogo.
 Clique, veja o que mudou e em **Atualizar agora** — o jogo baixa, instala e abre sozinho. Seus jogos salvos continuam.
 
-## Achou um bug?
-Conte para o Daniel: o que estava fazendo, o que aconteceu e, se puder, um print (tecla **Print Screen**).
-A versão aparece no canto de baixo do menu (ex.: *V.0.35.1*).
+## Achou um bug ou tem uma ideia?
+Abra um [**relato aqui**](../../issues/new/choose) (precisa de uma conta grátis no GitHub): conte o que estava fazendo,
+o que aconteceu e, se puder, mande um print (tecla **Print Screen**). A versão aparece no canto de baixo do menu (ex.: *V.0.35.1*).
 
 ## Desinstalar
 *Configurações do Windows → Aplicativos → Stay AliveZ → Desinstalar.* Ele pergunta se você quer apagar também os jogos salvos.
