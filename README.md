@@ -4,7 +4,7 @@
 
 **Site oficial: https://stayalivez-oficial.github.io/StayAliveZ/**
 
-Jogo de sobrevivência pós-apocalíptica em pixel art 3D: naufrágio, ilhas, errantes, bandidos, fome, frio e chuva.
+Jogo de sobrevivência pós-apocalíptica em 3D no estilo PS1/PS2
 **Sem regras. Sem piedade. Apenas um objetivo: continuar vivo.**
 
 ## Como baixar e instalar (Windows 10/11, 64 bits)
@@ -26,4 +26,4 @@ o que aconteceu e, se puder, mande um print (tecla **Print Screen**). A versão 
 *Configurações do Windows → Aplicativos → Stay AliveZ → Desinstalar.* Ele pergunta se você quer apagar também os jogos salvos.
 
 ---
-© Daniel Araujo. Este repositório guarda só os instaladores do jogo.
+© Stay AliveZ. Este repositório guarda só os instaladores do jogo.
