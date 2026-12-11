@@ -1035,6 +1035,19 @@ code {
   color: var(--text-dim);
 }
 
+.footer-credits {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.footer-credits a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    MODAIS (DEVLOG E LIGHTBOX)
    ========================================================================== */
