@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .catch(() => { /* sem internet ou limite da API: o botão continua levando à página da versão */ });
 
   // 6. Feedback por e-mail (o endereço fica só aqui; vazio = botão escondido)
-  const CONTATO_EMAIL = '';
+  const CONTATO_EMAIL = 'stayalivez.oficial@gmail.com';
   const feedbackEmail = document.getElementById('feedbackEmail');
   if (feedbackEmail && CONTATO_EMAIL) {
     const versao = (document.querySelector('.js-version') || {}).textContent || '';
